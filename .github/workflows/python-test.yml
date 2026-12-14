@@ -1,3 +1,4 @@
+
 name: Python Application CI
 
 on:
@@ -8,7 +9,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,3 +23,10 @@ jobs:
 
       - name: Run Python tests
         run: python -m unittest -v
+
+      - name: Build Docker image
+        run: docker build -t python-devops-app:latest .
+
+      - name: Verify Docker image
+        run: docker images
+
